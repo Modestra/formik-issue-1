@@ -7,6 +7,7 @@ export default defineConfig({
     use: { baseURL },
     webServer: {
         command: 'npm start -- --host 172.19.0.1 --port 6173 --strictPort',
+        reuseExistingServer: !process.env.CI,
         url: baseURL,
     },
 });
