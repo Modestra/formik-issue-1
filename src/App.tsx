@@ -35,10 +35,11 @@ const schema = z.object({
 });
 
 type Values = { text?: string; number?: number };
-const values: Values = { number: -1 };
+const values: Values = { text: '', number: -1 };
 
 export default function App() {
     const [submitted, setSubmitted] = useState<Values | null>(null);
+
     return (
         <Page>
             <Title>Пример формы</Title>

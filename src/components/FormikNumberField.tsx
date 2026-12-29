@@ -3,6 +3,7 @@ import { useField } from 'formik';
 import { useCallback, useState, type ChangeEvent } from 'react';
 import z from 'zod';
 import { TextField } from './text-field';
+import useCustomField from './CustomField';
 
 type FormikNumberFieldProps = Omit<
     TextFieldProps,
@@ -16,11 +17,10 @@ export function FormikNumberField({
     helperText,
     ...restProps
 }: FormikNumberFieldProps) {
-    const [field, meta, helpers] = useField(name);
+    const { field, error, helpers } = useCustomField<number | undefined>(name);
     const [stringValue, setStringValue] = useState(() =>
         field.value ? `${field.value}` : ''
     );
-    const error = Boolean(meta.touched && meta.error);
     const handleChange = useCallback(
         (event: ChangeEvent<HTMLInputElement>) => {
             const { value } = event.target;
@@ -45,8 +45,8 @@ export function FormikNumberField({
             {...field}
             value={stringValue}
             onChange={handleChange}
-            error={error}
-            helperText={error ? meta.error : helperText}
+            error={Boolean(error)}
+            helperText={error ? error : helperText}
         />
     );
 }
