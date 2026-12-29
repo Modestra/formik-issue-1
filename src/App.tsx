@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { createContext, useState } from 'react';
 import { Formik, Form } from 'formik';
 import Button from '@mui/material/Button';
 import { styled } from '@mui/material/styles';
@@ -6,6 +6,7 @@ import { z } from 'zod';
 import { toFormikValidate } from 'zod-formik-adapter';
 import { FormikTextField } from './components/FormikTextField';
 import { FormikNumberField } from './components/FormikNumberField';
+import { FormValidationProvider } from './components/FormProvider';
 
 const Page = styled('main')({
     'maxWidth': 440,
@@ -35,7 +36,7 @@ const schema = z.object({
 });
 
 type Values = { text?: string; number?: number };
-const values: Values = { number: -1 };
+const values: Values = { text: '', number: -1 };
 
 export default function App() {
     const [submitted, setSubmitted] = useState<Values | null>(null);
@@ -48,13 +49,23 @@ export default function App() {
                 validate={toFormikValidate(schema)}
                 onSubmit={(values) => setSubmitted(values)}
             >
-                <StyledForm noValidate>
-                    <FormikTextField name='text' label='Текст' fullWidth />
-                    <FormikNumberField name='number' label='Число' fullWidth />
-                    <Button type='submit' variant='contained'>
-                        Отправить
-                    </Button>
-                </StyledForm>
+                <FormValidationProvider
+                    onValidationFail={() => {
+                        setSubmitted(null);
+                    }}
+                >
+                    <StyledForm noValidate>
+                        <FormikTextField name='text' label='Текст' fullWidth />
+                        <FormikNumberField
+                            name='number'
+                            label='Число'
+                            fullWidth
+                        />
+                        <Button type='submit' variant='contained'>
+                            Отправить
+                        </Button>
+                    </StyledForm>
+                </FormValidationProvider>
             </Formik>
             {submitted && (
                 <Result aria-label='Отправленные данные'>
