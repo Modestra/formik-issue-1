@@ -2,9 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master, formik-test]
+    branches: [master, formik-task]
   pull_request:
-    branches: [master, formik-test]
+    branches: [master, formik-task]
 
 jobs:
   test:
